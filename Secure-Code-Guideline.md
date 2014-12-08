@@ -31,3 +31,11 @@ illustrates how to write a time-constant comparison:
 		}
 		return result == 0;
 	}
+
+## Message Size Awareness
+
+The length of an encrypted message can provide more information than only the length of the plain text.
+
+### Compression Avoidance for Interactive Messages
+
+Compression of external initiated messages (e.g. acknowledge messages) can leak information, if a part of the message can be chosen by the initiator (see [CRIME](http://en.wikipedia.org/wiki/CRIME)). Since we do not want to distinguish between such messages and uncritical ones, no direct message from A to B should be compressed (i.e. drop messages).
